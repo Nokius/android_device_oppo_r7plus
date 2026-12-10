@@ -46,7 +46,10 @@ service psensord /system/bin/psensord
     group system
     oneshot
 
+# Sailfish OS: the fpc1020 HAL is driven by droid-biometry-fp
+# (sailfish-fpd-community); only one process may open the HAL.
 service fingerprintd /system/bin/fingerprintd
     class late_start
     user system
     group system input
+    disabled
